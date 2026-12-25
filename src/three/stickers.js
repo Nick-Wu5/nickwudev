@@ -35,7 +35,7 @@ function createSticker(
 export const stickers = new THREE.Group();
 const stickerConfigs = [
   {
-    path: "/macbook/stickers/pacersSticker.png",
+    path: "/macbook/stickers/pacersSticker.webp",
     position: [0.12, 0.1825, -0.009],
     width: 0.08,
     height: 0.08,
@@ -44,7 +44,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/purdueSticker.png",
+    path: "/macbook/stickers/purdueSticker.webp",
     position: [0, 0.115, -0.009],
     width: 0.1,
     height: 0.08,
@@ -53,7 +53,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/githubSticker.png",
+    path: "/macbook/stickers/githubSticker.webp",
     position: [-0.0625, 0.16, -0.009],
     width: 0.105,
     height: 0.042,
@@ -62,7 +62,7 @@ const stickerConfigs = [
     rotation: -Math.PI / 15.5,
   },
   {
-    path: "/macbook/stickers/tottenhamSticker.png",
+    path: "/macbook/stickers/tottenhamSticker.webp",
     position: [-0.125, 0.16, -0.009],
     width: 0.05,
     height: 0.1,
@@ -71,7 +71,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/launchpadStickerOld.png",
+    path: "/macbook/stickers/launchpadStickerOld.webp",
     position: [0.118, 0.07, -0.009],
     width: 0.06,
     height: 0.06,
@@ -80,7 +80,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/cortevaSticker.png",
+    path: "/macbook/stickers/cortevaSticker.webp",
     position: [-0.125, 0.083, -0.009],
     width: 0.05,
     height: 0.05,
@@ -89,7 +89,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/betaSticker.png",
+    path: "/macbook/stickers/betaSticker.webp",
     position: [0.115, 0.02, -0.009],
     width: 0.075,
     height: 0.03525,
@@ -98,7 +98,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/sepStickerNew.png",
+    path: "/macbook/stickers/sepStickerNew.webp",
     position: [0.055, 0.125, -0.009],
     width: 0.05,
     height: 0.05,
@@ -107,7 +107,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/oltSticker.png",
+    path: "/macbook/stickers/oltSticker.webp",
     position: [0.041, 0.195, -0.009],
     width: 0.08,
     height: 0.03,
@@ -116,7 +116,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/drbSticker.png",
+    path: "/macbook/stickers/drbSticker.webp",
     position: [-0.073, 0.03, -0.009],
     width: 0.06,
     height: 0.06,
@@ -125,7 +125,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/priceIsRightSticker.png",
+    path: "/macbook/stickers/priceIsRightSticker.webp",
     position: [0.115, 0.135, -0.009],
     width: 0.08,
     height: 0.04,
@@ -134,7 +134,7 @@ const stickerConfigs = [
     rotation: Math.PI / 8,
   },
   {
-    path: "/macbook/stickers/trecSticker.png",
+    path: "/macbook/stickers/trecSticker.webp",
     position: [-0.085, 0.192, -0.009],
     width: 0.04,
     height: 0.04,
@@ -143,7 +143,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/pursuitSticker.png",
+    path: "/macbook/stickers/pursuitSticker.webp",
     position: [-0.13, 0.027, -0.009],
     width: 0.07,
     height: 0.05,
@@ -152,7 +152,7 @@ const stickerConfigs = [
     rotation: 0,
   },
   {
-    path: "/macbook/stickers/ceepsSticker.png",
+    path: "/macbook/stickers/ceepsSticker.webp",
     position: [0.07, 0.07, -0.009],
     width: 0.025,
     height: 0.0375,
@@ -161,7 +161,7 @@ const stickerConfigs = [
     rotation: Math.PI / 16,
   },
   {
-    path: "/macbook/stickers/backlogSticker.png",
+    path: "/macbook/stickers/backlogSticker.webp",
     position: [0.05, 0.025, -0.009],
     width: 0.05,
     height: 0.05,

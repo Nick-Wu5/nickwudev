@@ -1,7 +1,7 @@
-import oltLogo from "../../assets/logos/oltLogo.jpeg";
-import oltThumbnail from "../../assets/thumbnails/oltThumbnail.png";
+import oltLogo from "../../assets/logos/oltLogo.webp";
+import oltThumbnail from "../../assets/thumbnails/oltThumbnail.webp";
 import embedExample from "../../assets/content/embedExample.gif";
-import oltBackendSchema from "../../assets/content/oltBackendSchema.png";
+import oltBackendSchema from "../../assets/content/oltBackendSchema.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const olt = {

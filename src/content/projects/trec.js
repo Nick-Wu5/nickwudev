@@ -1,7 +1,7 @@
-import trecLogo from "../../assets/logos/trecLogo.png";
-import trecPitch from "../../assets/content/trecPitchDeck.png";
-import trecThumbnail from "../../assets/thumbnails/trecThumbnail.png";
-import trecIRL from "../../assets/content/trecIRL.jpeg";
+import trecLogo from "../../assets/logos/trecLogo.webp";
+import trecPitch from "../../assets/content/trecPitchDeck.webp";
+import trecThumbnail from "../../assets/thumbnails/trecThumbnail.webp";
+import trecIRL from "../../assets/content/trecIRL.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const trec = {

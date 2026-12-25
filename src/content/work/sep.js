@@ -1,6 +1,6 @@
-import sepLogo from "../../assets/logos/sepLogo.jpeg";
-import sepInterns from "../../assets/content/sepInterns.jpeg";
-import sepThumbnail from "../../assets/thumbnails/sepThumbnail.jpeg";
+import sepLogo from "../../assets/logos/sepLogo.webp";
+import sepInterns from "../../assets/content/sepInterns.webp";
+import sepThumbnail from "../../assets/thumbnails/sepThumbnail.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const sep = {

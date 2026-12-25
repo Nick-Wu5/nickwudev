@@ -1,6 +1,6 @@
-import drbThumbnail from "../../assets/thumbnails/drbThumbnail.png";
-import drbLogo from "../../assets/logos/drbLogo.png";
-import drbDemo from "../../assets/content/drbDemo.gif";
+import drbThumbnail from "../../assets/thumbnails/drbThumbnail.webp";
+import drbLogo from "../../assets/logos/drbLogo.webp";
+import drbDemo from "../../assets/content/drbDemo.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const drb = {

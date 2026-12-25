@@ -1,7 +1,7 @@
-import ceepsThumbnail from "../../assets/thumbnails/ceepsThumbnail.png";
-import ceepsLogo from "../../assets/logos/ceepsLogo.png";
-import ceepsLeaderboard from "../../assets/content/ceepsLeaderboard.png";
-import ceepsScreens from "../../assets/content/ceepsScreens.png";
+import ceepsThumbnail from "../../assets/thumbnails/ceepsThumbnail.webp";
+import ceepsLogo from "../../assets/logos/ceepsLogo.webp";
+import ceepsLeaderboard from "../../assets/content/ceepsLeaderboard.webp";
+import ceepsScreens from "../../assets/content/ceepsScreens.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const ceeps = {

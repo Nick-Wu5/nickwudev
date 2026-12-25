@@ -1,5 +1,5 @@
-import backlogThumbnail from "../../assets/thumbnails/backlogThumbnail.png";
-import backlogLogo from "../../assets/content/backlogSticker.png";
+import backlogThumbnail from "../../assets/thumbnails/backlogThumbnail.webp";
+import backlogLogo from "../../assets/content/backlogSticker.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const backlog = {

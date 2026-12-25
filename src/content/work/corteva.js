@@ -1,7 +1,7 @@
-import cortevaLogo from "../../assets/logos/cortevaLogo.jpeg";
-import cortevaThumbnail from "../../assets/thumbnails/cortevaThumbnail.jpg";
-import cortevaInterns from "../../assets/content/cortevaInterns.jpeg";
-import cortevaWall from "../../assets/content/cortevaWall.jpeg";
+import cortevaLogo from "../../assets/logos/cortevaLogo.webp";
+import cortevaThumbnail from "../../assets/thumbnails/cortevaThumbnail.webp";
+import cortevaInterns from "../../assets/content/cortevaInterns.webp";
+import cortevaWall from "../../assets/content/cortevaWall.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const corteva = {

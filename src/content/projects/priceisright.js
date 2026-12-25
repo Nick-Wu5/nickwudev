@@ -1,7 +1,7 @@
-import priceIsRightLogo from "../../assets/logos/priceIsRightLogo.png";
-import priceIsRightThumbnail from "../../assets/thumbnails/priceIsRightThumbnail.png";
-import slideshow from "../../assets/content/priceisrightSlideshow.jpeg";
-import demo from "../../assets/content/priceisrightDemo.gif";
+import priceIsRightLogo from "../../assets/logos/priceIsRightLogo.webp";
+import priceIsRightThumbnail from "../../assets/thumbnails/priceIsRightThumbnail.webp";
+import slideshow from "../../assets/content/priceisrightSlideshow.webp";
+import demo from "../../assets/content/priceisrightDemo.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const priceIsRight = {
