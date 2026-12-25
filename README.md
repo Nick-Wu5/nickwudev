@@ -14,7 +14,7 @@ I was deliberate about how I used AI on this project. For each new feature, I ha
 
 ## Demo
 
-<!-- Drag the demo video into this spot when editing the README on GitHub -->
+https://github.com/user-attachments/assets/fffda5c1-28c5-4350-b7c3-8f55d1290525
 
 _Clicking stickers on the laptop to open work and project cards._
 
