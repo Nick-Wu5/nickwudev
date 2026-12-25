@@ -34,16 +34,6 @@ I follow the Premier League and NBA. I'm a Tottenham Hotspur fan initially spark
 
 I'm also huge Pacers fan. One core memory is attending the Eastern Conference Championship win against the Knicks with my younger brother.
 
-### Reading
-
-Currently, I’m reading _Live No Lies_ by John Mark Comer.
-
-Some book recs:
-
-- _Unreasonable Hospitality_ by Will Guidara.
-- _The Ruthless Elimination Of Hurry_ by John Mark Comer
-- _The 20 Minute Networking Meeting_ by Marcia Ballinger, Nathan A. Perez
-
 ### Traveling
 
 I enjoy visiting national parks and exploring new cities. Most recently I visited Toronto for a World Cup 2026 game and hiked around Banff, Canda with my family.

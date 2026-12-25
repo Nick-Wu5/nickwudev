@@ -1,20 +1,34 @@
 import * as THREE from "three";
+import configs from "./stickers.json";
 
 // ================ Sticker Meshes ================
 
-const textureLoader = new THREE.TextureLoader();
+// Placements live in stickers.json. Edit them visually with `npm run stickers`.
 
-// Functions
-function createSticker(
-  texturePath,
-  position,
-  width,
-  height,
-  contentId,
-  cardId,
-  rotation,
-) {
-  const texture = textureLoader.load(texturePath);
+/**
+ * @typedef {Object} StickerConfig
+ * @property {string} path - Image URL under /public
+ * @property {"work"|"projects"|"me"} contentId - Tab the sticker opens
+ * @property {string} cardId - Id of the entry it scrolls to
+ * @property {number} x - Image center on the lid (positive is left, seen from behind)
+ * @property {number} y - Image center, up from the hinge
+ * @property {number} width
+ * @property {number} [height] - Omit to use the image's own proportions
+ * @property {number} rotation - Degrees, counterclockwise as seen on the lid
+ */
+
+export const stickerConfigs = /** @type {StickerConfig[]} */ (configs);
+export const stickers = new THREE.Group();
+
+export const LID_SURFACE_Z = -0.009;
+const LAYER_GAP = 0.00001; // keeps overlapping stickers from flickering
+
+const textureLoader = new THREE.TextureLoader();
+const planeGeometry = new THREE.PlaneGeometry(1, 1);
+
+/** @param {StickerConfig} config */
+function createSticker(config) {
+  const texture = textureLoader.load(config.path);
   texture.colorSpace = THREE.SRGBColorSpace;
 
   const material = new THREE.MeshBasicMaterial({
@@ -23,168 +37,42 @@ function createSticker(
     alphaTest: 0.1,
   });
 
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
-  mesh.position.set(...position);
-  mesh.rotation.z = rotation;
-  mesh.rotation.y = Math.PI;
-  mesh.userData = { contentId: contentId, cardId: cardId, isHovered: false };
-  mesh.rotate;
+  const mesh = new THREE.Mesh(planeGeometry, material);
+  mesh.userData = {
+    config,
+    contentId: config.contentId,
+    cardId: config.cardId,
+    isHovered: false,
+    hoverScale: 1,
+  };
   return mesh;
 }
 
-export const stickers = new THREE.Group();
-const stickerConfigs = [
-  {
-    path: "/macbook/stickers/pacersSticker.webp",
-    position: [0.12, 0.1825, -0.009],
-    width: 0.08,
-    height: 0.08,
-    contentId: "me",
-    cardId: "pacers",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/purdueSticker.webp",
-    position: [0, 0.115, -0.009],
-    width: 0.1,
-    height: 0.08,
-    contentId: "me",
-    cardId: "purdue",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/githubSticker.webp",
-    position: [-0.0625, 0.16, -0.009],
-    width: 0.105,
-    height: 0.042,
-    contentId: "projects",
-    cardId: "github",
-    rotation: -Math.PI / 15.5,
-  },
-  {
-    path: "/macbook/stickers/tottenhamSticker.webp",
-    position: [-0.125, 0.16, -0.009],
-    width: 0.05,
-    height: 0.1,
-    contentId: "me",
-    cardId: "tottenham",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/launchpadStickerOld.webp",
-    position: [0.118, 0.07, -0.009],
-    width: 0.06,
-    height: 0.06,
-    contentId: "me",
-    cardId: "launchpad",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/cortevaSticker.webp",
-    position: [-0.125, 0.083, -0.009],
-    width: 0.05,
-    height: 0.05,
-    contentId: "work",
-    cardId: "corteva",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/betaSticker.webp",
-    position: [0.115, 0.02, -0.009],
-    width: 0.075,
-    height: 0.03525,
-    contentId: "me",
-    cardId: "beta",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/sepStickerNew.webp",
-    position: [0.055, 0.125, -0.009],
-    width: 0.05,
-    height: 0.05,
-    contentId: "work",
-    cardId: "sep",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/oltSticker.webp",
-    position: [0.041, 0.195, -0.009],
-    width: 0.08,
-    height: 0.03,
-    contentId: "work",
-    cardId: "olt",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/drbSticker.webp",
-    position: [-0.073, 0.03, -0.009],
-    width: 0.06,
-    height: 0.06,
-    contentId: "work",
-    cardId: "drb",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/priceIsRightSticker.webp",
-    position: [0.115, 0.135, -0.009],
-    width: 0.08,
-    height: 0.04,
-    contentId: "projects",
-    cardId: "priceisright",
-    rotation: Math.PI / 8,
-  },
-  {
-    path: "/macbook/stickers/trecSticker.webp",
-    position: [-0.085, 0.192, -0.009],
-    width: 0.04,
-    height: 0.04,
-    contentId: "projects",
-    cardId: "trec",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/pursuitSticker.webp",
-    position: [-0.13, 0.027, -0.009],
-    width: 0.07,
-    height: 0.05,
-    contentId: "projects",
-    cardId: "pursuit",
-    rotation: 0,
-  },
-  {
-    path: "/macbook/stickers/ceepsSticker.webp",
-    position: [0.07, 0.07, -0.009],
-    width: 0.025,
-    height: 0.0375,
-    contentId: "projects",
-    cardId: "ceeps",
-    rotation: Math.PI / 16,
-  },
-  {
-    path: "/macbook/stickers/backlogSticker.webp",
-    position: [0.05, 0.025, -0.009],
-    width: 0.05,
-    height: 0.05,
-    contentId: "projects",
-    cardId: "backlog",
-    rotation: 0,
-  },
-];
+/** Height of a sticker, falling back to its image's proportions. */
+export function getStickerHeight(sticker) {
+  const { width, height } = sticker.userData.config;
+  if (height !== undefined) return height;
+  const image = sticker.material.map.image;
+  return image?.width ? (width * image.height) / image.width : width;
+}
 
-stickerConfigs.forEach((cfg) => {
-  stickers.add(
-    createSticker(
-      cfg.path,
-      cfg.position,
-      cfg.width,
-      cfg.height,
-      cfg.contentId,
-      cfg.cardId,
-      cfg.rotation,
-      cfg.isHovered,
-    ),
-  );
-});
+/** Moves every mesh to match its config. Later stickers sit on top. */
+export function placeStickers() {
+  stickers.children.forEach((sticker) => {
+    const { config } = sticker.userData;
+    const layer = stickerConfigs.indexOf(config);
+    sticker.position.set(config.x, config.y, LID_SURFACE_Z - layer * LAYER_GAP);
+    sticker.rotation.set(
+      0,
+      Math.PI,
+      THREE.MathUtils.degToRad(config.rotation),
+    );
+    sticker.renderOrder = layer;
+  });
+}
+
+stickerConfigs.forEach((config) => stickers.add(createSticker(config)));
+placeStickers();
 
 export function stickerUpdates() {
   const BASE_SCALE = 1;
@@ -192,15 +80,16 @@ export function stickerUpdates() {
   const EASE = 0.05;
 
   stickers.children.forEach((sticker) => {
-    const curScale = sticker.userData.scale;
-    if (sticker.userData.isHovered) {
-      sticker.scale.setScalar(
-        THREE.MathUtils.lerp(sticker.scale.x, HOVER_SCALE, EASE),
-      );
-    } else {
-      sticker.scale.setScalar(
-        THREE.MathUtils.lerp(sticker.scale.x, BASE_SCALE, EASE),
-      );
-    }
+    const { userData } = sticker;
+    userData.hoverScale = THREE.MathUtils.lerp(
+      userData.hoverScale,
+      userData.isHovered ? HOVER_SCALE : BASE_SCALE,
+      EASE,
+    );
+    sticker.scale.set(
+      userData.config.width * userData.hoverScale,
+      getStickerHeight(sticker) * userData.hoverScale,
+      1,
+    );
   });
 }

@@ -25,6 +25,17 @@ _Clicking stickers on the laptop to open work and project cards._
   its own subpage. The "Me" page is written in Markdown and rendered with `marked`.
 - **Mobile**: on small screens the 3D model is dropped and the render loop stops, so only the cards are shown.
 
+## Adding an entry
+
+```sh
+npm run new -- project parkr --name "Parkr" --sticker ~/Desktop/parkr.png
+npm run stickers
+```
+
+`new` converts the images to WebP and creates the content file and sticker (run it alone to see every option).
+`stickers` opens the site with an editor for dragging, resizing and rotating stickers on the lid. Saving writes to
+`src/three/stickers.json`. The editor only exists in the dev server.
+
 ## What I learned
 
 **Frontend fundamentals**

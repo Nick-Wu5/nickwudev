@@ -46,6 +46,14 @@ const lid = macbook.scene.children.find((child) => child.name === "lid_low001");
 // Stickers
 lid.add(stickers);
 
+// Sticker editor: dev server only, open with /?edit (or `npm run stickers`)
+if (
+  import.meta.env.DEV &&
+  new URLSearchParams(window.location.search).has("edit")
+) {
+  import("./stickerEditor.js").then((m) => m.startStickerEditor(lid));
+}
+
 // -- Testing Positioning  --
 
 // Debug: marks the orbit/pivot point the camera targets.

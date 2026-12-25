@@ -1,8 +1,11 @@
 /** @typedef {import("../types/types.js").Entry} Entry */
 
+// Dates like new Date("2026-05-01") are midnight UTC, so read them back in UTC.
+// Local time would show the previous month in US time zones.
 const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
   year: "numeric",
+  timeZone: "UTC",
 });
 
 /**
@@ -14,8 +17,8 @@ const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
  */
 export function formatDateRange(startDate, endDate) {
   if (
-    startDate.getFullYear() === endDate.getFullYear() &&
-    startDate.getMonth() === endDate.getMonth()
+    startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
+    startDate.getUTCMonth() === endDate.getUTCMonth()
   ) {
     return monthYearFormatter.format(startDate);
   } else {

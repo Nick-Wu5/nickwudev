@@ -12,7 +12,6 @@ const phrases = [
   "driven creative",
   "passionate builder",
   "Jesus follower",
-  "growing human",
 ];
 
 const typewriterElement = document.getElementById("typewriter");

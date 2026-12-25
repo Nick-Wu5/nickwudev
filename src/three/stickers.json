@@ -1,0 +1,17 @@
+[
+  {"path":"/macbook/stickers/pacersSticker.webp","contentId":"me","cardId":"pacers","x":0.12,"y":0.1825,"width":0.08,"height":0.08,"rotation":0},
+  {"path":"/macbook/stickers/purdueSticker.webp","contentId":"me","cardId":"purdue","x":0,"y":0.115,"width":0.1,"height":0.08,"rotation":0},
+  {"path":"/macbook/stickers/githubSticker.webp","contentId":"projects","cardId":"github","x":-0.0625,"y":0.16,"width":0.105,"height":0.042,"rotation":-11.61},
+  {"path":"/macbook/stickers/tottenhamSticker.webp","contentId":"me","cardId":"tottenham","x":-0.125,"y":0.16,"width":0.05,"height":0.1,"rotation":0},
+  {"path":"/macbook/stickers/launchpadStickerOld.webp","contentId":"me","cardId":"launchpad","x":0.118,"y":0.07,"width":0.06,"height":0.06,"rotation":0},
+  {"path":"/macbook/stickers/cortevaSticker.webp","contentId":"work","cardId":"corteva","x":-0.125,"y":0.083,"width":0.05,"height":0.05,"rotation":0},
+  {"path":"/macbook/stickers/betaSticker.webp","contentId":"me","cardId":"beta","x":0.115,"y":0.02,"width":0.075,"height":0.0352,"rotation":0},
+  {"path":"/macbook/stickers/sepStickerNew.webp","contentId":"work","cardId":"sep","x":0.055,"y":0.125,"width":0.05,"height":0.05,"rotation":0},
+  {"path":"/macbook/stickers/oltSticker.webp","contentId":"work","cardId":"olt","x":0.041,"y":0.195,"width":0.08,"height":0.03,"rotation":0},
+  {"path":"/macbook/stickers/drbSticker.webp","contentId":"work","cardId":"drb","x":-0.073,"y":0.03,"width":0.06,"height":0.06,"rotation":0},
+  {"path":"/macbook/stickers/priceIsRightSticker.webp","contentId":"projects","cardId":"priceisright","x":0.115,"y":0.135,"width":0.08,"height":0.04,"rotation":22.5},
+  {"path":"/macbook/stickers/trecSticker.webp","contentId":"projects","cardId":"trec","x":-0.085,"y":0.192,"width":0.04,"height":0.04,"rotation":0},
+  {"path":"/macbook/stickers/pursuitSticker.webp","contentId":"projects","cardId":"pursuit","x":-0.1288,"y":0.0263,"width":0.07,"height":0.05,"rotation":0},
+  {"path":"/macbook/stickers/ceepsSticker.webp","contentId":"projects","cardId":"ceeps","x":0.07,"y":0.07,"width":0.025,"height":0.0375,"rotation":11.25},
+  {"path":"/macbook/stickers/backlogSticker.webp","contentId":"projects","cardId":"backlog","x":0.05,"y":0.025,"width":0.05,"height":0.05,"rotation":0}
+]

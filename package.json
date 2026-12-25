@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "stickers": "vite --open \"/?edit\"",
+    "new": "node scripts/new.js",
     "build": "vite build",
     "preview": "vite preview"
   },

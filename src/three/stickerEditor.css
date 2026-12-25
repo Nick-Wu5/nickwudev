@@ -1,0 +1,72 @@
+.model-section.editing {
+  position: fixed;
+  inset: 0 0 0 17rem; /* room for the panel */
+  z-index: 100;
+  min-width: 0;
+  background: var(--page-bg);
+  box-shadow: 0 0 0 100vmax var(--page-bg); /* hides the page behind */
+}
+
+.sticker-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sticker-overlay polygon {
+  fill: none;
+  stroke: #1a73e8;
+  stroke-width: 1.5;
+}
+
+.sticker-overlay .guide {
+  stroke: #e8308a;
+  stroke-width: 1;
+}
+
+.sticker-overlay circle {
+  fill: white;
+  stroke: #1a73e8;
+  stroke-width: 2;
+  pointer-events: all;
+}
+
+.sticker-overlay [data-handle="scale"] {
+  cursor: nwse-resize;
+}
+
+.sticker-overlay [data-handle="rotate"] {
+  cursor: grab;
+}
+
+.sticker-panel {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  width: 15rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: white;
+  color: #070707;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 15%);
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+}
+
+.sticker-panel p {
+  margin: 0 0 0.75rem;
+  white-space: pre-line;
+}
+
+.sticker-panel button {
+  margin: 0 0.25rem 0.5rem 0;
+  font: inherit;
+}
+
+.sticker-panel small {
+  display: block;
+  white-space: pre-line;
+}

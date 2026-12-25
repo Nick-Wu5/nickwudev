@@ -1,7 +1,9 @@
 // vite.config.js
 import { resolve } from "path";
+import { stickerSavePlugin } from "./scripts/stickerSavePlugin.js";
 
 export default {
+  plugins: [stickerSavePlugin()],
   build: {
     rollupOptions: {
       input: {
