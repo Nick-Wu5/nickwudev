@@ -19,13 +19,14 @@
 
 @font-face {
   font-family: "Nanum Pen Script";
-  src: url("/fonts/nanum-pen-script.woff2");
-  font-display: swap;
+  /* Inlined into the CSS so the font is ready at first paint (no flash) */
+  src: url("../assets/fonts/nanum-pen-script.woff2?inline") format("woff2");
+  font-display: block;
 }
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-Light.woff2");
+  src: url("/fonts/Montserrat-Light-latin.woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -33,7 +34,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-LightItalic.woff2");
+  src: url("/fonts/Montserrat-LightItalic-latin.woff2");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -41,7 +42,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-Regular.woff2");
+  src: url("/fonts/Montserrat-Regular-latin.woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -49,7 +50,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-Italic.woff2");
+  src: url("/fonts/Montserrat-Italic-latin.woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -57,7 +58,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-SemiBold.woff2");
+  src: url("/fonts/Montserrat-SemiBold-latin.woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -65,7 +66,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("/fonts/Montserrat-Bold.woff2");
+  src: url("/fonts/Montserrat-Bold-latin.woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -82,4 +83,11 @@ body {
 h1,
 h2 {
   margin: 0;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
 }
