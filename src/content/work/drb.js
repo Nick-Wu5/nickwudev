@@ -22,7 +22,7 @@ const drb = {
   body: [
     {
       type: "paragraph",
-      text: "I interned under sports psychologist Dr. Rob Bell throughout high school. Over the course of the year, I worked with Dr. Bell to complete a full overhaul of his WordPress website (drrobbell.com), restructuring it to showcase his coaching services, speaking engagements, and books. The redesign focused on streamlining customer click paths to improve conversion rates, alongside an overall cleaner UI.",
+      text: "I interned under sports psychologist Dr. Rob Bell throughout high school. Over the course of the year, I worked with Dr. Bell to complete a full overhaul of his WordPress website ([drrobbell.com](https://drrobbell.com)), restructuring it to showcase his coaching services, speaking engagements, and books. The redesign focused on streamlining customer click paths to improve conversion rates, alongside an overall cleaner UI.",
     },
     {
       type: "media",

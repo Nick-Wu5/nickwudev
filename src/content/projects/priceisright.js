@@ -55,7 +55,7 @@ const priceIsRight = {
     },
     {
       type: "paragraph",
-      text: "Check out our interview with Lenovo Legion -- https://lnkd.in/g5vNrhUE",
+      text: "Check out [our interview with Lenovo Legion](https://lnkd.in/g5vNrhUE).",
     },
   ],
 };

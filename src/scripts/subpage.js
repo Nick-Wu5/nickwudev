@@ -77,6 +77,19 @@ export function renderTags(tags) {
 }
 
 /**
+ * Escapes paragraph text, then turns [label](https://...) into a link.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function renderText(text) {
+  return escapeHtml(text).replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener">$1</a>',
+  );
+}
+
+/**
  * Renders a single content block and fails loudly for unsupported
  * block types so content-authoring typos are caught early.
  *
@@ -86,7 +99,7 @@ export function renderTags(tags) {
 export function renderBlock(block) {
   switch (block.type) {
     case "paragraph":
-      return `<p>${escapeHtml(block.text)}</p>`;
+      return `<p>${renderText(block.text)}</p>`;
     case "media": {
       const caption =
         typeof block.caption === "string" ? block.caption.trim() : "";

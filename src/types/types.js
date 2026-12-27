@@ -21,7 +21,7 @@
  * @property {{name: string, logoSrc: string, logoAlt: string}} org
  * @property {string} title
  * @property {Date} startDate
- * @property {Date} endDate
+ * @property {Date} [endDate] Omit for ongoing roles, shown as "Present"
  * @property {string[]} tags
  * @property {Array<ParagraphBlock|MediaBlock>} body
  * @property {boolean} [pinLast]

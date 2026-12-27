@@ -66,7 +66,7 @@ const entry = {
     },
     {
       type: "paragraph",
-      text: "For a full demo and a more detailed look at the architecture, check out the GitHub -- https://github.com/Nick-Wu5/SandSlope",
+      text: "For a full demo and a more detailed look at the architecture, check out the [GitHub](https://github.com/Nick-Wu5/SandSlope).",
     },
   ],
 };

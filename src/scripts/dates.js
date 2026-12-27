@@ -9,13 +9,17 @@ const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 /**
- * Formats an entry date range as "Month Year - Month Year".
+ * Formats an entry date range as "Month Year - Month Year", or
+ * "Month Year - Present" when there is no end date.
  *
  * @param {Date} startDate
- * @param {Date} endDate
+ * @param {Date} [endDate]
  * @returns {string}
  */
 export function formatDateRange(startDate, endDate) {
+  if (!endDate) {
+    return `${monthYearFormatter.format(startDate)} - Present`;
+  }
   if (
     startDate.getUTCFullYear() === endDate.getUTCFullYear() &&
     startDate.getUTCMonth() === endDate.getUTCMonth()
@@ -38,7 +42,13 @@ export function compareEntriesByDateDesc(left, right) {
     return left.pinLast ? 1 : -1;
   }
 
-  const endDiff = right.endDate.getTime() - left.endDate.getTime();
+  // Ongoing entries come first
+  if (!left.endDate !== !right.endDate) {
+    return left.endDate ? 1 : -1;
+  }
+
+  const endDiff =
+    (right.endDate?.getTime() ?? 0) - (left.endDate?.getTime() ?? 0);
   if (endDiff !== 0) {
     return endDiff;
   }

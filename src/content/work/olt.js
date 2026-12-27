@@ -63,7 +63,7 @@ const olt = {
     },
     {
       type: "paragraph",
-      text: "This experience let me grow professionally in so many ways, taking an idea during a coffee chat to a production-quality product that has now scaled to track over 2,000+ events beyond just the World Cup. That data was leveraged in event listing pages and blog post graphics, on OnlySoccerTickets.com and OnlyLocalTickets.com.",
+      text: "This experience let me grow professionally in so many ways, taking an idea during a coffee chat to a production-quality product that has now scaled to track over 2,000+ events beyond just the World Cup. That data was leveraged in event listing pages and blog post graphics, on [OnlySoccerTickets.com](https://onlysoccertickets.com) and [OnlyLocalTickets.com](https://onlylocaltickets.com).",
     },
   ],
 };
