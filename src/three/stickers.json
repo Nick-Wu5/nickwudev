@@ -14,5 +14,6 @@
   {"path":"/macbook/stickers/pursuitSticker.webp","contentId":"projects","cardId":"pursuit","x":0.0462,"y":0.0194,"width":0.0499,"height":0.0356,"rotation":0},
   {"path":"/macbook/stickers/ceepsSticker.webp","contentId":"projects","cardId":"ceeps","x":0.0863,"y":0.1096,"width":0.0225,"height":0.0337,"rotation":11.25},
   {"path":"/macbook/stickers/backlogSticker.webp","contentId":"projects","cardId":"backlog","x":0.0634,"y":0.0601,"width":0.05,"height":0.05,"rotation":0},
-  {"path":"/macbook/stickers/sandslopeSticker.webp","contentId":"projects","cardId":"sandslope","x":-0.033,"y":0.1937,"width":0.0616,"rotation":0}
+  {"path":"/macbook/stickers/sandslopeSticker.webp","contentId":"projects","cardId":"sandslope","x":-0.033,"y":0.1937,"width":0.0616,"rotation":0},
+  {"path":"/macbook/stickers/intersimSticker.webp","contentId":"work","cardId":"intersim","x":-0.0775,"y":0.1161,"width":0.0394,"rotation":0}
 ]
