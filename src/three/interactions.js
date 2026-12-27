@@ -9,56 +9,73 @@ import { syncButton } from "../scripts/slider.js";
 export const raycaster = new THREE.Raycaster();
 renderer.domElement.addEventListener("pointerdown", onPointerDown);
 document.addEventListener("mousemove", onMouseMove, false);
+// No mousemove fires once the cursor leaves the window, so clear the hover here
+document.documentElement.addEventListener("mouseleave", () =>
+  setHoveredSticker(null),
+);
 
-const rightColumn = document.getElementById("right-column");
-const closeButton = document.getElementById("close-button");
+const rightColumn = /** @type {HTMLElement} */ (
+  document.getElementById("right-column")
+);
+const closeButton = /** @type {HTMLElement} */ (
+  document.getElementById("close-button")
+);
 
 closeButton.addEventListener("click", () => {
   rightColumn.classList.remove("open");
 });
 
+// ================ Rotation ================
+
+const CLICK_PAUSE_MS = 10000;
+let clickPaused = false;
+/** @type {ReturnType<typeof setTimeout> | undefined} */
+let resumeTimer;
+
+/** The laptop turns unless a sticker is hovered or something was just clicked. */
+function updateRotation() {
+  controls.autoRotate = !hoveredSticker && !clickPaused;
+}
+
 // ================ Raycasting ================
 
-let lastHoveredSticker;
+/** @type {THREE.Object3D | null} */
+let hoveredSticker = null;
 
+/** @param {MouseEvent} event */
 function onMouseMove(event) {
   const rect = renderer.domElement.getBoundingClientRect();
   const mousePointer = getMouseVector2(event, rect);
 
-  const getFirstValue = true;
-
-  const intersection = checkRayIntersections(
+  const [intersection] = checkRayIntersections(
     mousePointer,
     camera,
     raycaster,
     stickers,
-    true,
   );
 
-  if (intersection) {
-    // console.log("intersection");
-    const hoveredSticker = intersection.object;
-
-    if (lastHoveredSticker === hoveredSticker) {
-      return;
-    } else {
-      if (lastHoveredSticker) {
-        lastHoveredSticker.userData.isHovered = false;
-        lastHoveredSticker = null;
-      }
-      lastHoveredSticker = hoveredSticker;
-      hoveredSticker.userData.isHovered = true;
-    }
-  } else if (lastHoveredSticker) {
-    lastHoveredSticker.userData.isHovered = false;
-    lastHoveredSticker = null;
-  }
+  setHoveredSticker(intersection?.object ?? null);
 }
 
+/** @param {THREE.Object3D | null} sticker */
+function setHoveredSticker(sticker) {
+  if (sticker === hoveredSticker) return;
+  if (hoveredSticker) hoveredSticker.userData.isHovered = false;
+  if (sticker) sticker.userData.isHovered = true;
+  hoveredSticker = sticker;
+  updateRotation();
+}
+
+/** @param {PointerEvent} event */
 function onPointerDown(event) {
-  // Pause rotation
-  controls.autoRotate = false;
-  setTimeout(resumeRotation, 15000);
+  // Pause rotation, restarting the countdown on every click
+  clickPaused = true;
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => {
+    clickPaused = false;
+    updateRotation();
+  }, CLICK_PAUSE_MS);
+  updateRotation();
 
   // Find intersections
   const rect = renderer.domElement.getBoundingClientRect();
@@ -68,7 +85,6 @@ function onPointerDown(event) {
     camera,
     raycaster,
     stickers,
-    false,
   );
 
   if (intersections.length > 0) {
@@ -82,6 +98,7 @@ function onPointerDown(event) {
     }
 
     const panelAlreadyOpen = rightColumn.classList.contains("open");
+    /** @type {Promise<void>} */
     const panelReady = panelAlreadyOpen
       ? Promise.resolve()
       : new Promise((resolve) => {
@@ -102,10 +119,12 @@ function onPointerDown(event) {
 
 // ================ Utils ================
 
-function resumeRotation() {
-  controls.autoRotate = true;
-}
-
+/**
+ * Converts a mouse position to the -1 to 1 range the raycaster expects.
+ *
+ * @param {MouseEvent} event
+ * @param {DOMRect} bounds - The canvas's position on the page
+ */
 function getMouseVector2(event, bounds) {
   const mousePointer = new THREE.Vector2();
 
@@ -115,18 +134,15 @@ function getMouseVector2(event, bounds) {
   return mousePointer;
 }
 
-function checkRayIntersections(
-  mousePointer,
-  camera,
-  raycaster,
-  scene,
-  getFirstValue,
-) {
+/**
+ * Finds everything under the pointer, closest first.
+ *
+ * @param {THREE.Vector2} mousePointer
+ * @param {THREE.Camera} camera
+ * @param {THREE.Raycaster} raycaster
+ * @param {THREE.Object3D} scene
+ */
+function checkRayIntersections(mousePointer, camera, raycaster, scene) {
   raycaster.setFromCamera(mousePointer, camera);
-
-  let intersections = raycaster.intersectObjects(scene.children, true);
-
-  intersections = getFirstValue ? intersections[0] : intersections;
-
-  return intersections;
+  return raycaster.intersectObjects(scene.children, true);
 }
