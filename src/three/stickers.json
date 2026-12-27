@@ -1,7 +1,7 @@
 [
   {"path":"/macbook/stickers/pacersSticker.webp","contentId":"me","cardId":"pacers","x":0.12,"y":0.1825,"width":0.08,"height":0.08,"rotation":0},
   {"path":"/macbook/stickers/purdueSticker.webp","contentId":"me","cardId":"purdue","x":0,"y":0.115,"width":0.1,"height":0.08,"rotation":0},
-  {"path":"/macbook/stickers/githubSticker.webp","contentId":"projects","cardId":"github","x":-0.0625,"y":0.16,"width":0.105,"height":0.042,"rotation":-11.61},
+  {"path":"/macbook/stickers/githubSticker.webp","contentId":"projects","cardId":"github","x":-0.0625,"y":0.1564,"width":0.105,"height":0.042,"rotation":-11.61},
   {"path":"/macbook/stickers/tottenhamSticker.webp","contentId":"me","cardId":"tottenham","x":-0.125,"y":0.16,"width":0.05,"height":0.1,"rotation":0},
   {"path":"/macbook/stickers/launchpadStickerOld.webp","contentId":"me","cardId":"launchpad","x":0.118,"y":0.07,"width":0.06,"height":0.06,"rotation":0},
   {"path":"/macbook/stickers/cortevaSticker.webp","contentId":"work","cardId":"corteva","x":-0.125,"y":0.083,"width":0.05,"height":0.05,"rotation":0},
@@ -13,5 +13,6 @@
   {"path":"/macbook/stickers/trecSticker.webp","contentId":"projects","cardId":"trec","x":-0.085,"y":0.192,"width":0.04,"height":0.04,"rotation":0},
   {"path":"/macbook/stickers/pursuitSticker.webp","contentId":"projects","cardId":"pursuit","x":-0.1288,"y":0.0263,"width":0.07,"height":0.05,"rotation":0},
   {"path":"/macbook/stickers/ceepsSticker.webp","contentId":"projects","cardId":"ceeps","x":0.07,"y":0.07,"width":0.025,"height":0.0375,"rotation":11.25},
-  {"path":"/macbook/stickers/backlogSticker.webp","contentId":"projects","cardId":"backlog","x":0.05,"y":0.025,"width":0.05,"height":0.05,"rotation":0}
+  {"path":"/macbook/stickers/backlogSticker.webp","contentId":"projects","cardId":"backlog","x":0.05,"y":0.025,"width":0.05,"height":0.05,"rotation":0},
+  {"path":"/macbook/stickers/sandslopeSticker.webp","contentId":"projects","cardId":"sandslope","x":-0.033,"y":0.1937,"width":0.0616,"rotation":0}
 ]
