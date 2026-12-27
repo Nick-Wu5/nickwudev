@@ -1,7 +1,7 @@
 import pursuitDiagram from "../../assets/content/pursuitDiagram.webp";
 import pursuitSteps from "../../assets/content/pursuitSteps.webp";
 import pursuitThumbnail from "../../assets/thumbnails/pursuitThumbnail.webp";
-import pursuitLogo from "../../assets/logos/pursuitLogo.webp";
+import pursuitLogo from "../../assets/content/pursuitSticker.webp";
 
 /** @type {import("../../types/types.js").Entry} */
 const pursuit = {
