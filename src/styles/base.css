@@ -80,6 +80,14 @@ body {
   padding: 0;
 }
 
+body {
+  /* Graph-paper grid: 1px lines every 40px */
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 h1,
 h2 {
   margin: 0;

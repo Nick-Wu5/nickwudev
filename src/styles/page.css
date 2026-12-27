@@ -6,7 +6,6 @@ body {
 
 .container {
   display: grid;
-  background-color: var(--page-bg);
   padding: var(--page-padding-mobile);
   gap: var(--grid-gap-mobile);
   grid-template-areas:
