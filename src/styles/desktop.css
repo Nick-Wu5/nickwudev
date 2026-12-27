@@ -133,6 +133,15 @@
     gap: 2rem;
     height: 65vh;
     overflow-y: auto;
+    scrollbar-width: none;
+    --fade-height: 5rem;
+    padding-bottom: var(--fade-height);
+    mask-image: linear-gradient(to top, transparent, black var(--fade-height));
+  }
+
+  /* Safari < 18.2 */
+  .cards-section::-webkit-scrollbar {
+    display: none;
   }
 
   .footer-section {

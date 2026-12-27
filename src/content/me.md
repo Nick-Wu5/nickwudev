@@ -1,28 +1,16 @@
 # Thanks for stopping by!
 
-I'm a student studying computer science at Purdue University. Everything I do can be summarized in the pursuit of _building something that lasts_. I believe in God, always competing, being delusionally optimistic, and finishing what I start.
+![Me and my laptop (website inspo)](/me-and-my-laptop.webp)
 
-![My real laptop that inspired this site's design](/computerIRL.webp)
+Hi, I'm Nick! I was born in San Diego, California, and raised in Carmel, Indiana. I'm in my third year studying computer science at Purdue, and right now I'm most interested in building consumer-facing technology and working on sports and entertainment projects. I especially love learning how technology can support fan experiences and interactive experiences.
 
-My real laptop that inspired this site's design
-
-## On Campus
-
-- LaunchPad Co-President
-  - CS/DS/AI Mentorship Program
-  - [Our cool website](https://www.launchpadpurdue.com/)
-- Old Masters Host
-  - Purdue Distinguished Alumni Program
-- Greek IV Chapter Ministry Leader
-  - Bible Study Leader
-- Beta Theta Pi
-  - A community of my closest friends
+Everything I do can be summarized in the pursuit of _building something that lasts_. I believe in God, always competing, being delusionally optimistic, and finishing what I start.
 
 ## When I'm not working...
 
 ### Creating
 
-I'm always looking for my next project! Whether technical or purely a creative outlet, I'm driven to build and always enjoy talking about new ideas. More updates to come!
+I'm always looking for my next project! Whether technical or purely a creative outlet, I love making things and always enjoy talking about new ideas.
 
 ### Staying active
 
@@ -30,10 +18,10 @@ I love to stay moving whether that means lifting, running, playing sports, or tr
 
 ### Watching sports
 
-I follow the Premier League and NBA. I'm a Tottenham Hotspur fan initially sparked by the Kane and Son duo. Anytime I have my airpods in its likely I'm listening to the _Last Word On Spurs_ podcast.
+I follow the Premier League and NBA. I'm a Tottenham Hotspur fan initially sparked by the Kane and Son duo. Anytime I have my AirPods in, it's likely I'm listening to the _Last Word On Spurs_ podcast.
 
-I'm also huge Pacers fan. One core memory is attending the Eastern Conference Championship win against the Knicks with my younger brother.
+I'm also a huge Pacers fan. One core memory is attending the Eastern Conference Championship win against the Knicks with my younger brother.
 
 ### Traveling
 
-I enjoy visiting national parks and exploring new cities. Most recently I visited Toronto for a World Cup 2026 game and hiked around Banff, Canda with my family.
+I enjoy visiting national parks and exploring new cities. Most recently I visited Toronto for a World Cup 2026 game and hiked around Banff, Canada with my family.
