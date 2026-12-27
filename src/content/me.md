@@ -6,7 +6,15 @@ Hi, I'm Nick! I was born in San Diego, California, and raised in Carmel, Indiana
 
 Everything I do can be summarized in the pursuit of _building something that lasts_. I believe in God, always competing, being delusionally optimistic, and finishing what I start.
 
-## When I'm not working...
+## What I like to do for fun...
+
+### On campus
+
+I enjoy staying involved at Purdue through various student organizations, most recently serving as co-president of [LaunchPad](https://www.launchpadpurdue.com/) during the fall 2026 semester. LaunchPad is a mentorship program that pairs first-semester freshmen with upperclassmen mentors to work on a personal project of their choosing.
+
+I've also had the privilege of being part of Old Masters and Rising Professionals, a professional development organization.
+
+I've made some of my best friends through my fraternity, Beta Theta Pi, and have gotten the chance to help out as a Bible study leader.
 
 ### Creating
 
