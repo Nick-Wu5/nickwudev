@@ -65,6 +65,23 @@ body {
   color: rgb(75, 77, 75);
 }
 
+.subpage-header-repo {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0.5rem;
+  font-size: 2rem;
+  color: var(--card-text);
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.subpage-header-repo:hover,
+.subpage-header-repo:focus-visible {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
 .subpage-tags {
   display: flex;
   flex-wrap: wrap;

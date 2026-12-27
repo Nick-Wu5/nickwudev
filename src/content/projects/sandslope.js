@@ -19,6 +19,7 @@ const entry = {
   title: "AR Ski Resort Sandbox",
   startDate: new Date("2026-12-26"),
   endDate: new Date("2026-12-26"),
+  repoUrl: "https://github.com/Nick-Wu5/SandSlope",
   tags: ["C++", "OpenGL", "GLSL", "Kinect"],
   body: [
     {

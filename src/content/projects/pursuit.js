@@ -19,6 +19,7 @@ const pursuit = {
   title: "Bible Verse Scanning Tool",
   startDate: new Date("2025-05-10"),
   endDate: new Date("2025-07-25"),
+  repoUrl: "https://github.com/Nick-Wu5/VerseDetection",
   tags: ["Python", "OpenCV", "Google Cloud Vision API"],
   body: [
     {

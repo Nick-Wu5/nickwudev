@@ -19,6 +19,7 @@ const priceIsRight = {
   title: "Price Is Right",
   startDate: new Date("2026-04-03"),
   endDate: new Date("2026-04-29"),
+  repoUrl: "https://github.com/Zekepeke/Price-is-right",
   tags: [
     "SwiftUI (Meta Wearables Device Access Kit)",
     "eBay API",

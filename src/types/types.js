@@ -25,6 +25,7 @@
  * @property {string[]} tags
  * @property {Array<ParagraphBlock|MediaBlock>} body
  * @property {boolean} [pinLast]
+ * @property {string} [repoUrl] GitHub repository, shown as an icon button in the header
  */
 
 export {};

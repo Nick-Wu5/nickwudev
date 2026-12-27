@@ -19,6 +19,7 @@ const olt = {
   title: "Software Engineer",
   startDate: new Date("2026-01-05"),
   endDate: new Date("2026-05-31"),
+  repoUrl: "https://github.com/Nick-Wu5/HistoricalTicketData",
   tags: [
     "React (TypeScript)",
     "Supabase Edge Functions",
