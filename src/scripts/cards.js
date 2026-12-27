@@ -64,6 +64,7 @@ export function selectCategory(category) {
   // Fill card section with new content
   if (category === "me") {
     cardSection.appendChild(meHTML);
+    cardSection.scrollTop = 0;
   } else {
     let cardList = workCards;
 
