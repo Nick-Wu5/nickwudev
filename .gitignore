@@ -25,3 +25,6 @@ dist-ssr
 
 # Claude stuff
 .claude
+
+# Notes and other local PDFs
+*.pdf
