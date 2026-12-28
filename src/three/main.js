@@ -2,14 +2,18 @@ import * as THREE from "three";
 import { scene, renderer, camera, controls } from "./scene.js";
 import { macbook } from "./macbook.js";
 import { stickers, stickerUpdates } from "./stickers.js";
+import { setLaptop, updateTooltip } from "./tooltip.js";
 import { inject } from "@vercel/analytics";
 
 inject();
 
 // Attach the scene to the model section
-const modelContainer = document.querySelector(".model-section");
+const modelContainer = /** @type {HTMLElement} */ (
+  document.querySelector(".model-section")
+);
 modelContainer.appendChild(renderer.domElement);
 
+/** Matches the canvas and camera to the size of the model section. */
 function updateViewport() {
   const width = modelContainer.clientWidth;
   const height = modelContainer.clientHeight;
@@ -41,9 +45,12 @@ updateViewport();
 scene.add(macbook.scene);
 macbook.scene.position.y = -0.1; // can tweak
 macbook.scene.scale.setScalar(1.5);
-const lid = macbook.scene.children.find((child) => child.name === "lid_low001");
+const lid = /** @type {THREE.Object3D} */ (
+  macbook.scene.children.find((child) => child.name === "lid_low001")
+);
 
 // Stickers
+setLaptop(macbook.scene);
 lid.add(stickers);
 
 // Sticker editor: dev server only, open with /?edit (or `npm run stickers`)
@@ -71,6 +78,7 @@ if (
 // -- Conditionally render mac only on desktop --
 
 const isMobile = window.matchMedia("(max-width: 767px)");
+/** @type {number} */
 let frameId;
 let isRenderingMac = !isMobile.matches;
 
@@ -86,11 +94,13 @@ isMobile.addEventListener("change", (mobile) => {
 
 // -- Animation Loop --
 
+/** Draws one frame, then schedules the next. */
 function animate() {
   frameId = requestAnimationFrame(animate);
   renderer.render(scene, camera);
   stickerUpdates();
   controls.update();
+  updateTooltip();
 }
 
 if (isRenderingMac) animate();

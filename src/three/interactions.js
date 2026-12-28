@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { camera, renderer, controls } from "./scene.js";
 import { stickers } from "./stickers.js";
+import { hideTooltip, showTooltip } from "./tooltip.js";
 import { navigateCard } from "../scripts/cards.js";
 import { syncButton } from "../scripts/slider.js";
 
@@ -39,22 +40,20 @@ function updateRotation() {
 
 // ================ Raycasting ================
 
+/** @typedef {import("./stickers.js").StickerData} StickerData */
+
 /** @type {THREE.Object3D | null} */
 let hoveredSticker = null;
 
 /** @param {MouseEvent} event */
 function onMouseMove(event) {
-  const rect = renderer.domElement.getBoundingClientRect();
-  const mousePointer = getMouseVector2(event, rect);
+  // Stickers behind the side panel or page text aren't being hovered
+  if (event.target !== renderer.domElement) {
+    setHoveredSticker(null);
+    return;
+  }
 
-  const [intersection] = checkRayIntersections(
-    mousePointer,
-    camera,
-    raycaster,
-    stickers,
-  );
-
-  setHoveredSticker(intersection?.object ?? null);
+  setHoveredSticker(stickerAt(event));
 }
 
 /** @param {THREE.Object3D | null} sticker */
@@ -63,11 +62,15 @@ function setHoveredSticker(sticker) {
   if (hoveredSticker) hoveredSticker.userData.isHovered = false;
   if (sticker) sticker.userData.isHovered = true;
   hoveredSticker = sticker;
+  if (sticker) showTooltip(sticker);
+  else hideTooltip();
   updateRotation();
 }
 
 /** @param {PointerEvent} event */
 function onPointerDown(event) {
+  hideTooltip();
+
   // Pause rotation, restarting the countdown on every click
   clickPaused = true;
   clearTimeout(resumeTimer);
@@ -77,19 +80,10 @@ function onPointerDown(event) {
   }, CLICK_PAUSE_MS);
   updateRotation();
 
-  // Find intersections
-  const rect = renderer.domElement.getBoundingClientRect();
-  const coords = getMouseVector2(event, rect);
-  const intersections = checkRayIntersections(
-    coords,
-    camera,
-    raycaster,
-    stickers,
-  );
-
-  if (intersections.length > 0) {
-    const contentId = intersections[0].object.userData.contentId;
-    const cardId = intersections[0].object.userData.cardId;
+  const sticker = stickerAt(event);
+  if (sticker) {
+    const { config } = /** @type {StickerData} */ (sticker.userData);
+    const { contentId, cardId } = config;
     console.log(contentId);
 
     if (cardId === "github") {
@@ -118,6 +112,24 @@ function onPointerDown(event) {
 }
 
 // ================ Utils ================
+
+/**
+ * The topmost sticker under the pointer.
+ *
+ * @param {MouseEvent} event
+ * @returns {THREE.Object3D | null}
+ */
+function stickerAt(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const mousePointer = getMouseVector2(event, rect);
+  const [closest] = checkRayIntersections(
+    mousePointer,
+    camera,
+    raycaster,
+    stickers,
+  );
+  return closest?.object ?? null;
+}
 
 /**
  * Converts a mouse position to the -1 to 1 range the raycaster expects.

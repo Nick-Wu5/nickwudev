@@ -10,11 +10,30 @@ import configs from "./stickers.json";
  * @property {string} path - Image URL under /public
  * @property {"work"|"projects"|"me"} contentId - Tab the sticker opens
  * @property {string} cardId - Id of the entry it scrolls to
+ * @property {string} [label] - Tooltip name. No label means no tooltip
+ * @property {string} [caption] - Tooltip line saying what it means to me
  * @property {number} x - Image center on the lid (positive is left, seen from behind)
  * @property {number} y - Image center, up from the hinge
  * @property {number} width
  * @property {number} [height] - Omit to use the image's own proportions
  * @property {number} rotation - Degrees, counterclockwise as seen on the lid
+ */
+
+/**
+ * A sticker's material, which always has an image.
+ *
+ * @typedef {THREE.MeshBasicMaterial & {map: THREE.Texture<HTMLImageElement>}} StickerMaterial
+ */
+
+/** @typedef {THREE.Mesh<THREE.PlaneGeometry, StickerMaterial>} StickerMesh */
+
+/**
+ * What each sticker mesh carries in its userData.
+ *
+ * @typedef {Object} StickerData
+ * @property {StickerConfig} config
+ * @property {boolean} isHovered
+ * @property {number} hoverScale - Current size, easing toward the hovered size
  */
 
 export const stickerConfigs = /** @type {StickerConfig[]} */ (configs);
@@ -26,7 +45,10 @@ const LAYER_GAP = 0.00001; // keeps overlapping stickers from flickering
 const textureLoader = new THREE.TextureLoader();
 const planeGeometry = new THREE.PlaneGeometry(1, 1);
 
-/** @param {StickerConfig} config */
+/**
+ * @param {StickerConfig} config
+ * @returns {StickerMesh}
+ */
 function createSticker(config) {
   const texture = textureLoader.load(config.path);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -38,21 +60,25 @@ function createSticker(config) {
   });
 
   const mesh = new THREE.Mesh(planeGeometry, material);
+  /** @type {StickerData} */
   mesh.userData = {
     config,
-    contentId: config.contentId,
-    cardId: config.cardId,
     isHovered: false,
     hoverScale: 1,
   };
-  return mesh;
+  return /** @type {StickerMesh} */ (mesh);
 }
 
-/** Height of a sticker, falling back to its image's proportions. */
+/**
+ * Height of a sticker, falling back to its image's proportions.
+ *
+ * @param {THREE.Object3D} sticker
+ * @returns {number}
+ */
 export function getStickerHeight(sticker) {
   const { width, height } = sticker.userData.config;
   if (height !== undefined) return height;
-  const image = sticker.material.map.image;
+  const image = /** @type {StickerMesh} */ (sticker).material.map.image;
   return image?.width ? (width * image.height) / image.width : width;
 }
 
@@ -74,6 +100,7 @@ export function placeStickers() {
 stickerConfigs.forEach((config) => stickers.add(createSticker(config)));
 placeStickers();
 
+/** Eases each sticker toward its hovered or normal size. Runs every frame. */
 export function stickerUpdates() {
   const BASE_SCALE = 1;
   const HOVER_SCALE = 1.1;

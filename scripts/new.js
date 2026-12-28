@@ -5,11 +5,22 @@ import { basename, extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { readStickers, writeStickers } from "./stickerFile.js";
 
+/** @typedef {import("../src/three/stickers.js").StickerConfig} StickerConfig */
+
+/**
+ * An image to add to the project once every check has passed.
+ *
+ * @typedef {Object} ImageJob
+ * @property {string} from - Absolute path of the original
+ * @property {string} to - Absolute path in the project
+ * @property {boolean} keep - Copy as is, instead of converting to WebP
+ */
+
 const USAGE = `Usage: npm run new -- <work|project|me> <id> [options]
 
   --sticker <image>    Sticker for the laptop lid
-  --name <text>        Company or project name
-  --title <text>       Role or tagline
+  --name <text>        Company or project name, also the tooltip's name
+  --title <text>       Role or tagline, also the tooltip's caption
   --logo <image>       Defaults to the sticker
   --thumbnail <image>  Defaults to the logo
   --image <image>      Body image, repeatable
@@ -20,12 +31,19 @@ Examples:
 
 If the content file already exists, only the sticker is added.`;
 
+/**
+ * Prints a message and stops the script.
+ *
+ * @param {string} text
+ * @returns {never}
+ */
 function fail(text) {
   console.error(text);
   process.exit(1);
 }
 
 const root = resolve(import.meta.dirname, "..");
+/** @param {string} path - Relative to the project root */
 const inRoot = (path) => resolve(root, path);
 
 let parsed;
@@ -46,7 +64,11 @@ try {
 }
 const { values: options, positionals } = parsed;
 const [kind, id] = positionals;
-const contentId = { work: "work", project: "projects", me: "me" }[kind];
+const contentId = /** @type {Record<string, StickerConfig["contentId"]>} */ ({
+  work: "work",
+  project: "projects",
+  me: "me",
+})[kind];
 
 if (!contentId || !id || positionals.length > 2) fail(USAGE);
 if (!/^[a-z][a-zA-Z0-9]*$/.test(id)) {
@@ -69,7 +91,17 @@ if (needsContent && !options.sticker && !options.logo) {
   fail("Pass --sticker or --logo so the page has a logo.");
 }
 
+/** @type {ImageJob[]} */
 const jobs = [];
+
+/**
+ * Checks an image and queues it to be added.
+ *
+ * @param {string} source - Path as typed on the command line
+ * @param {string} folder - Destination, relative to the project root
+ * @param {string} name - New file name, without an extension
+ * @returns {string} The new file name, with its extension
+ */
 function addImage(source, folder, name) {
   // npm runs scripts from the project root; resolve from where you typed it
   const from = resolve(process.env.INIT_CWD ?? process.cwd(), source);
@@ -92,6 +124,8 @@ if (options.sticker) {
     path: `/macbook/stickers/${file}`,
     contentId,
     cardId: id,
+    label: options.name ?? id,
+    caption: options.title ?? "TODO: caption",
     x: 0,
     y: 0.108, // middle of the lid, ready to drag
     width: 0.05,
@@ -99,11 +133,21 @@ if (options.sticker) {
   });
 }
 
+/** @type {string | undefined} */
 let content;
 if (needsContent) {
   const text = JSON.stringify;
   const name = options.name ?? id;
+  /** @type {string[]} */
   const imports = [];
+
+  /**
+   * Queues an image and the import line for it.
+   *
+   * @param {string} variable - Import name, also used as the file name
+   * @param {string} folder - Folder inside src/assets
+   * @param {string} source - Path as typed on the command line
+   */
   const importImage = (variable, folder, source) => {
     const file = addImage(source, `src/assets/${folder}`, variable);
     imports.push(`import ${variable} from "../../assets/${folder}/${file}";`);
@@ -182,5 +226,6 @@ if (content) {
 }
 if (options.sticker) {
   writeStickers(stickers);
+  console.log("Tooltip text is the label and caption in src/three/stickers.json");
   console.log("Sticker is in the middle of the lid. Place it: npm run stickers");
 }

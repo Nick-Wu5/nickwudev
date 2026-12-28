@@ -20,7 +20,7 @@ _Clicking stickers on the laptop to open work and project cards._
 
 - **The laptop**: a GLTF MacBook lit by a room environment map, slowly turning on limited OrbitControls.
 - **Stickers**: textured planes attached to the lid. Raycasting tells which one the cursor is over; hovered
-  stickers ease up in size, and clicking one opens its card in a side panel.
+  stickers ease up in size and show a torn-paper note beside the laptop with an arrow, and clicking one opens its card in a side panel.
 - **Cards and subpages**: the Work / Projects / Me tabs are built from plain JS content files, and each entry has
   its own subpage. The "Me" page is written in Markdown and rendered with `marked`.
 - **Mobile**: on small screens the 3D model is dropped and the render loop stops, so only the cards are shown.

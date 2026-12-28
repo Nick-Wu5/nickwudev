@@ -1,0 +1,151 @@
+/* Covers the page so notes can sit outside the model's cropped area */
+.sticker-tooltip {
+  --ink: #231f20;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.sticker-tooltip.visible {
+  opacity: 1;
+}
+
+/* The sticker editor needs a clear view of the lid */
+body:has(.editing) > .sticker-tooltip {
+  display: none;
+}
+
+.tooltip-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.tooltip-paper {
+  position: relative;
+  width: max-content;
+  max-width: 230px;
+  padding: 0.85rem 1.25rem 0.8rem;
+  text-align: center;
+  line-height: 1;
+  color: var(--card-text);
+  transform: rotate(var(--tilt));
+  /* The paper is close to the page color, so the shadow does the separating:
+     a tight one to define the torn edge and a wide one to lift it */
+  filter: drop-shadow(0 1px 1px rgba(35, 31, 32, 0.25))
+    drop-shadow(0 6px 10px rgba(35, 31, 32, 0.22));
+}
+
+.stacked .tooltip-paper {
+  max-width: none;
+  padding-block: 0.5rem;
+}
+
+.tooltip-paper > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.torn-paper {
+  fill: #fff;
+}
+
+.pen-mark {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pen-mark.highlight {
+  stroke-width: 9;
+  stroke-linecap: butt;
+}
+
+.tooltip-label,
+.tooltip-caption {
+  position: relative;
+  text-wrap: balance;
+}
+
+.tooltip-label {
+  display: inline-block;
+  font-size: 1.7rem;
+}
+
+.tooltip-caption {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.tooltip-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tooltip-arrow path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* White paper edge, so the ink shows up on the dark lid */
+.arrow-casing {
+  stroke: #fff;
+  stroke-width: 7;
+}
+
+.arrow-ink {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visible .tooltip-paper {
+    animation: note-in 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Chrome misses updates to a [pathLength] selector, so this needs a class */
+  .visible .arrow-line {
+    stroke-dasharray: 1;
+    animation: arrow-draw 350ms 80ms ease-out backwards;
+  }
+
+  .visible .arrow-head {
+    animation: arrow-head-in 120ms 380ms backwards;
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(0deg);
+  }
+}
+
+@keyframes arrow-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+}
+
+@keyframes arrow-head-in {
+  from {
+    opacity: 0;
+  }
+}
