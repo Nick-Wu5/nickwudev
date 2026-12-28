@@ -100,18 +100,23 @@ export function placeStickers() {
 stickerConfigs.forEach((config) => stickers.add(createSticker(config)));
 placeStickers();
 
-/** Eases each sticker toward its hovered or normal size. Runs every frame. */
-export function stickerUpdates() {
+/**
+ * Eases each sticker toward its hovered or normal size. Runs every frame.
+ *
+ * @param {number} delta - Seconds since the last frame
+ */
+export function stickerUpdates(delta) {
   const BASE_SCALE = 1;
   const HOVER_SCALE = 1.1;
-  const EASE = 0.05;
+  const EASE = 0.05; // per frame at 60fps
+  const ease = 1 - (1 - EASE) ** (delta * 60);
 
   stickers.children.forEach((sticker) => {
     const { userData } = sticker;
     userData.hoverScale = THREE.MathUtils.lerp(
       userData.hoverScale,
       userData.isHovered ? HOVER_SCALE : BASE_SCALE,
-      EASE,
+      ease,
     );
     sticker.scale.set(
       userData.config.width * userData.hoverScale,

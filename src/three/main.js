@@ -94,13 +94,27 @@ isMobile.addEventListener("change", (mobile) => {
 
 // -- Animation Loop --
 
-/** Draws one frame, then schedules the next. */
-function animate() {
+// Motion is scaled by elapsed time so it looks the same at any frame rate
+const BASE_DAMPING = controls.dampingFactor;
+const MAX_DELTA = 0.1; // avoids a jump after the tab was in the background
+let lastTime = performance.now();
+
+/**
+ * Draws one frame, then schedules the next.
+ *
+ * @param {number} time - Frame timestamp in milliseconds
+ */
+function animate(time) {
+  /** @type {number} Seconds since the last frame */
+  const delta = THREE.MathUtils.clamp((time - lastTime) / 1000, 0, MAX_DELTA);
+  lastTime = time;
+
   frameId = requestAnimationFrame(animate);
   renderer.render(scene, camera);
-  stickerUpdates();
-  controls.update();
+  stickerUpdates(delta);
+  controls.dampingFactor = 1 - (1 - BASE_DAMPING) ** (delta * 60);
+  controls.update(/** @type {any} */ (delta));
   updateTooltip();
 }
 
-if (isRenderingMac) animate();
+if (isRenderingMac) frameId = requestAnimationFrame(animate);
